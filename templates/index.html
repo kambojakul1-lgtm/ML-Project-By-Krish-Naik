@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EduPredict | Student Performance Analytics</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 10% 20%, #4338ca, transparent 35%),
+                radial-gradient(circle at 90% 80%, #0e7490, transparent 35%),
+                linear-gradient(135deg, #080c20, #151b3d, #101827);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            padding: 25px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: #67e8f9;
+        }
+
+        .nav-btn {
+            text-decoration: none;
+            color: white;
+            padding: 11px 22px;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 30px;
+            background: rgba(255,255,255,0.08);
+            transition: 0.3s;
+            font-size: 13px;
+        }
+
+        .nav-btn:hover {
+            background: #0891b2;
+            border-color: #0891b2;
+        }
+
+        .hero {
+            width: 90%;
+            max-width: 1200px;
+            min-height: 75vh;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 9px 17px;
+            border-radius: 30px;
+            background: rgba(103,232,249,0.1);
+            border: 1px solid rgba(103,232,249,0.25);
+            color: #67e8f9;
+            font-size: 12px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: clamp(38px, 6vw, 65px);
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 25px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #67e8f9, #a78bfa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .description {
+            color: #cbd5e1;
+            font-size: 15px;
+            line-height: 1.9;
+            max-width: 580px;
+            margin-bottom: 35px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .primary-btn {
+            text-decoration: none;
+            padding: 16px 27px;
+            border-radius: 12px;
+            background: linear-gradient(90deg, #6366f1, #0891b2);
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px rgba(8,145,178,0.3);
+        }
+
+        .secondary-btn {
+            text-decoration: none;
+            padding: 16px 27px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.25);
+            color: white;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .secondary-btn:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .glass-card {
+            width: 350px;
+            padding: 30px;
+            border-radius: 25px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.18);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+        }
+
+        .card-title {
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat {
+            padding: 18px;
+            margin-bottom: 15px;
+            border-radius: 15px;
+            background: rgba(255,255,255,0.07);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .stat-icon {
+            width: 45px;
+            height: 45px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: rgba(103,232,249,0.12);
+            font-size: 22px;
+        }
+
+        .stat h3 {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .stat p {
+            color: #aebbd3;
+            font-size: 11px;
+        }
+
+        .features {
+            width: 90%;
+            max-width: 1200px;
+            margin: 20px auto 60px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .feature-card {
+            padding: 25px;
+            border-radius: 18px;
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.12);
+            backdrop-filter: blur(15px);
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            background: rgba(255,255,255,0.11);
+        }
+
+        .feature-card .icon {
+            font-size: 27px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: #aebbd3;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #8290a8;
+            font-size: 12px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+        }
+
+        @media(max-width: 850px) {
+            .hero {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 60px 0;
+            }
+
+            .glass-card {
+                width: 100%;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Edu<span>Predict.</span>
+        </div>
+
+        <a href="{{ url_for('predict_datapoint') }}" class="nav-btn">
+            Get Started →
+        </a>
+
+    </nav>
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="tag">
+                ✦ MACHINE LEARNING POWERED PLATFORM
+            </div>
+
+            <h1>
+                Predict Student<br>
+                <span class="gradient-text">Academic Success.</span>
+            </h1>
+
+            <p class="description">
+                Welcome to EduPredict, an intelligent student examination
+                performance prediction platform. Analyze academic information
+                and estimate mathematics examination scores using machine
+                learning.
+            </p>
+
+            <div class="buttons">
+
+                <a href="{{ url_for('predict_datapoint') }}" class="primary-btn">
+                    Start Prediction →
+                </a>
+
+                <a href="#features" class="secondary-btn">
+                    Explore Features
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="glass-card">
+
+            <h2 class="card-title">Platform Highlights</h2>
+
+            <div class="stat">
+                <div class="stat-icon">🤖</div>
+                <div>
+                    <h3>Machine Learning</h3>
+                    <p>Intelligent score prediction</p>
+                </div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-icon">📊</div>
+                <div>
+                    <h3>Student Analytics</h3>
+                    <p>Academic data analysis</p>
+                </div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-icon">⚡</div>
+                <div>
+                    <h3>Instant Results</h3>
+                    <p>Quick performance estimation</p>
+                </div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-icon">🎯</div>
+                <div>
+                    <h3>Smart Prediction</h3>
+                    <p>Mathematics score estimation</p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="features" id="features">
+
+        <div class="feature-card">
+            <div class="icon">🎓</div>
+            <h3>Student Information</h3>
+            <p>
+                Enter student details, parental education,
+                lunch type and test preparation information.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">📈</div>
+            <h3>Performance Prediction</h3>
+            <p>
+                Use reading and writing scores to estimate
+                the student's mathematics examination score.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">🧠</div>
+            <h3>ML-Based Analysis</h3>
+            <p>
+                Generate predictions using a trained
+                machine learning model and preprocessing pipeline.
+            </p>
+        </div>
+
+    </section>
+
+    <footer>
+        © 2026 EduPredict | Student Exam Performance Indicator
+        <br><br>
+        Built with Python, Flask and Machine Learning
+    </footer>
+
+</body>
+</html>
